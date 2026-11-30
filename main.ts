@@ -1,0 +1,11 @@
+// Hand in the day's picture: copy the repository's entry.png to the output.
+// Runs twice under the grader; both runs write identical bytes.
+import { copyFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+
+mkdirSync(outDir, { recursive: true });
+copyFileSync(join(here, "entry.png"), join(outDir, "entry.png"));
